@@ -1,0 +1,26 @@
+# 竑記企業有限公司（HOGIN ENTERPRISES CO., LTD，HEC）
+
+> 彰化縣大村鄉的工業自動控制公司，1985 年創立，現由第二代經營。承接控制箱製作、PLC 與人機程式設計、伺服與變頻器整合、設備維修與代客送修、農畜牧環境控制、遠端監控與設備聯網，並銷售變頻器、PLC、感測器、54 吋風扇與溫度控制器。
+
+## 聯絡
+- 地址：彰化縣大村鄉擺塘村擺塘巷17-60號
+- 電話：04-852-1232
+- 傳真：04-852-1391
+- 手機：0911-759-936
+- Email：black316h@gmail.com
+- LINE：https://line.me/ti/p/s0W_CvNu1i
+- 營業時間：週一至週五 08:00–12:00、13:10–17:10（週六、日及國定假日休息）
+
+## 服務
+- [控制箱製作](https://amos-design.com/services/control-panels.html)：竑記企業在彰化製作各式控制箱：依電壓、負載與動作需求設計電路與配盤，可只交箱體，也可到現場配線、測試到正常運轉。
+- [PLC 與人機程式設計](https://amos-design.com/services/plc-hmi.html)：竑記企業承接專用機 PLC 控制程式與 HMI 人機介面設計，從單機控制到整線連動，新機設計與舊機改造皆可承接。
+- [伺服與變頻器整合](https://amos-design.com/services/servo-vfd.html)：竑記企業提供變頻器、伺服與步進馬達的選型、配線、參數設定與 PLC 整合，用於輸送調速、定位與定量控制。
+- [設備維修與代客送修](https://amos-design.com/services/repair.html)：竑記企業承接各廠牌 PLC、變頻器、伺服驅動、感測器與控制箱的故障排除與維修，可到廠檢修，也可代客送原廠或代理商維修。
+- [農畜牧環境控制](https://amos-design.com/services/livestock.html)：竑記企業為禽畜舍規劃溫度控制、風扇群控與高溫警報系統，可用手機遠端查看，並供應 54 吋風扇、溫度控制器。
+- [遠端監控與設備聯網](https://amos-design.com/services/iot-monitoring.html)：竑記企業將 PLC 與機台資料收集到電腦、手機或工廠戰情畫面，即時查看溫度、產量、稼動狀態與異常通知，舊設備不換機也能聯網。
+
+## 其他頁面
+- [產品銷售](https://amos-design.com/products.html)
+- [關於竑記](https://amos-design.com/about.html)
+- [常見問答](https://amos-design.com/faq.html)
+- [聯絡我們](https://amos-design.com/contact.html)

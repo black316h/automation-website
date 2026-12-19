@@ -1,0 +1,133 @@
+/* 竑記企業 官網樣式 */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f4f4f1,#15191c);
+  --ink:light-dark(#1b1f22,#e9eae6);
+  --soft:light-dark(#4c5358,#a9afb2);
+  --panel:light-dark(#ffffff,#1e2327);
+  --line:light-dark(#d6d7d1,#30363b);
+  --deep:#1d2226;
+  --deep2:#262c31;
+  --grey:#e3e3dd;
+  --red:#cf2a1f;
+  --redh:light-dark(#b1211a,#ff6a5c);
+  --max:1240px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--redh)}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;font-weight:800;letter-spacing:.01em}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.12}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(40px,6vw,88px)}
+.band.grey{background:light-dark(#e7e7e1,#1a1f22)}
+.band.dark{background:var(--deep);color:#eef0ec}
+.band.dark p,.band.dark li{color:#c9cdca}
+.band.dark a{color:#ff8a7e}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+.band.dark .lead{color:#c9cdca}
+
+/* 頁首 */
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:1px solid #000}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;flex:none}
+.mark{display:grid;place-items:center;width:44px;height:44px;background:var(--red);color:#fff;font:800 15px/1 "Red Hat Display",system-ui,sans-serif;letter-spacing:.04em;border-radius:6px}
+.brand b{display:block;font-size:18px;line-height:1.2}
+.brand small{display:block;font:500 11.5px/1.3 "Red Hat Display",system-ui,sans-serif;color:#b9bfc2;letter-spacing:.02em}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav a{color:#e6e8e5;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15.5px;white-space:nowrap}
+.nav a:hover{background:#2f363b}
+.nav a[aria-current=page]{background:#384047;color:#fff}
+.nav a.cta{background:var(--red);color:#fff;font-weight:700;margin-left:6px}
+.nav a.cta:hover{background:#b1211a}
+.menu{display:none;margin-left:auto;background:none;border:1px solid #4a5258;color:#fff;border-radius:6px;min-height:44px;padding:0 14px;font:inherit;cursor:pointer}
+@media(max-width:980px){
+  .menu{display:block}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--deep);flex-direction:column;align-items:stretch;padding:8px max(16px,4vw) 16px;border-bottom:1px solid #000}
+  .nav.open{display:flex}
+  .nav a{padding:12px}
+  .nav a.cta{margin:6px 0 0;text-align:center}
+}
+
+/* 首頁主視覺 */
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero p{color:#c9cdca}
+.hero .kicker{color:#ff8a7e;font-weight:700;margin-bottom:.6em}
+.hero svg{width:100%;height:auto;max-height:620px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:440px}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#b1211a}
+.btn.line{border:2px solid currentColor;color:inherit}
+.band.dark .btn.line,.hero .btn.line{color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;padding-top:22px;border-top:1px solid #3a4247;color:#c9cdca;font-size:15px}
+.facts b{color:#fff;font-size:22px;display:block;line-height:1.2}
+
+/* 服務卡 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;color:var(--ink);text-decoration:none;transition:border-color .15s}
+a.card:hover{border-color:var(--red)}
+.card svg{width:48px;height:48px;margin-bottom:14px;flex:none}
+.card p{color:var(--soft);font-size:15.5px;margin-bottom:.6em}
+.card .more{margin-top:auto;color:var(--redh);font-weight:700;font-size:15px}
+
+/* 頁面標題 */
+.head{background:var(--deep);color:#fff;padding-block:clamp(32px,5vw,60px)}
+.head p{color:#c9cdca}
+.crumb{font-size:14px;color:#9fa6aa;margin-bottom:14px}
+.crumb a{color:#c9cdca}
+
+/* 內文 */
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;position:sticky;top:88px}
+@media(max-width:860px){.side{position:static}}
+.ticks{list-style:none;padding:0;margin:0 0 1.2em}
+.ticks li{position:relative;padding-left:28px;margin-bottom:.55em}
+.ticks li::before{content:"";position:absolute;left:4px;top:.62em;width:12px;height:7px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;counter-reset:s}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;padding:0;list-style:none}
+.tags li{background:light-dark(#e7e7e1,#262c31);border-radius:999px;padding:4px 14px;font-size:15px}
+
+/* 問答 */
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:17px;list-style:none;display:flex;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"問";flex:none;color:#fff;background:var(--red);border-radius:4px;font-size:13px;padding:1px 6px}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .a{padding:14px 20px 4px}
+
+/* 聯絡 */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.contact dl{margin:0}
+.contact dt{font-size:14px;color:var(--soft)}
+.contact dd{margin:0 0 14px;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.qr{width:180px;border-radius:8px;border:1px solid var(--line)}
+.map{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:var(--line)}
+
+/* 頁尾 */
+.foot{background:#121518;color:#b9bfc2;font-size:15px;padding-block:44px 28px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+@media(max-width:860px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+.foot h3{color:#fff;font-size:16px}
+.foot a{color:#dfe2df}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot li{margin-bottom:6px}
+.foot .copy{grid-column:1/-1;border-top:1px solid #2a3035;padding-top:18px;font-size:13.5px;color:#8d9498}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
