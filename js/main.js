@@ -40,10 +40,11 @@
   document.querySelectorAll('.site-nav a').forEach(function (a) {
     var href = a.getAttribute('href') || '';
     /* 去掉相對路徑前綴（../）後比對 */
-    var clean = href.replace(/^(\.\.\/)+/, '');
+    var clean = href.replace(/^(\.\.\/)+/, '').replace(/^\.\//, '');
+    var isHome = (clean === '' || clean === 'index.html');
     if (
-      (clean === 'index.html' && (path === '/' || path.endsWith('/index.html'))) ||
-      (clean !== 'index.html' && clean !== '' && path.includes(clean.replace('.html', '')))
+      (isHome && (path === '/' || path.endsWith('/index.html'))) ||
+      (!isHome && path.includes(clean.replace('.html', '')))
     ) {
       a.classList.add('active');
     }
