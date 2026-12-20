@@ -10,7 +10,7 @@ import html, json, os, pathlib
 # PREVIEW_DIR 有設定時，輸出到那個資料夾，連結寫成 index.html（給預覽頁用）
 ROOT = pathlib.Path(os.environ.get("PREVIEW_DIR") or pathlib.Path(__file__).resolve().parent.parent)
 PREVIEW = bool(os.environ.get("PREVIEW_DIR"))
-SITE = "https://amos-design.com"
+SITE = "https://hogin.com.tw"
 
 CO = {
     "name": "竑記企業有限公司",
