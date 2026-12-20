@@ -29,7 +29,8 @@ CO = {
     "hours_note": "週六、日及國定假日休息",
 }
 
-GSC = '<meta name="google-site-verification" content="jKNwsRdk300OX5b8p4Gjp39SXgav39hesCWE8B9bj1E">'
+GSC = ('<meta name="google-site-verification" content="jKNwsRdk300OX5b8p4Gjp39SXgav39hesCWE8B9bj1E">\n'
+       '<meta name="google-site-verification" content="j9-CY_lgwDF7T99LRwdA1so8-AtzDo_uzQRHjnWEXFo">')
 BEACON = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
           "data-cf-beacon='{\"token\": \"46d110fa4f3a4c4884467b8abd5f4556\"}'></script><!-- End Cloudflare Web Analytics -->")
 
