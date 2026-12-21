@@ -23,8 +23,10 @@ CO = {
     "tel": "04-852-1232",
     "fax": "04-852-1391",
     "mobile": "0911-759-936",
-    "email": "black316h@gmail.com",
-    "line": "https://line.me/ti/p/s0W_CvNu1i",
+    "email": "service@hogin.com.tw",
+    "line": "https://line.me/R/ti/p/@145nbpvo",
+    "line_id": "@145nbpvo",
+    "line_name": "竑記企業|自動化控制",
     "hours": "週一至週五 08:00–12:00、13:10–17:10",
     "hours_note": "週六、日及國定假日休息",
 }
@@ -483,7 +485,7 @@ def build():
 <dt>地址</dt><dd>{CO['address']}</dd>
 <dt>營業時間</dt><dd>{CO['hours']}<br><span style="font-weight:400;font-size:15px">{CO['hours_note']}</span></dd>
 </dl><a class="btn line" style="color:var(--ink)" href="https://www.google.com/maps/search/?api=1&amp;query={html.escape(CO['address'])}" target="_blank" rel="noopener">在 Google 地圖開啟</a></div>
-<div class="side" style="position:static"><h3>LINE 線上詢問</h3><img class="qr" src="images/line-qr.png" alt="竑記 LINE 好友 QR Code" width="180" height="180"><div class="btns"><a class="btn red" href="{CO['line']}" target="_blank" rel="noopener">加入 LINE 好友</a></div></div>
+<div class="side" style="position:static"><h3>LINE 線上詢問</h3><p>{CO['line_name']}　{CO['line_id']}</p><img class="qr" src="images/line-qr.png" alt="竑記企業 LINE 官方帳號 QR Code" width="180" height="180"><div class="btns"><a class="btn red" href="{CO['line']}" target="_blank" rel="noopener">加入 LINE 好友</a></div></div>
 </div></section>"""
     urls.append(page("contact.html", "contact", "聯絡我們",
                      f"竑記企業聯絡方式：電話 {CO['tel']}、手機 {CO['mobile']}、傳真 {CO['fax']}、Email {CO['email']}、LINE，地址{CO['address']}，{CO['hours']}。",
@@ -504,7 +506,7 @@ def build():
     L = [f"# {CO['name']}（{CO['en']}，{CO['abbr']}）", "",
          f"> 彰化縣大村鄉的工業自動控制公司，{CO['founded']} 年創立，現由第二代經營。承接控制箱製作、PLC 與人機程式設計、伺服與變頻器整合、設備維修與代客送修、農畜牧環境控制、遠端監控與設備聯網，並銷售變頻器、PLC、感測器、54 吋風扇與溫度控制器。", "",
          "## 聯絡", f"- 地址：{CO['address']}", f"- 電話：{CO['tel']}", f"- 傳真：{CO['fax']}", f"- 手機：{CO['mobile']}",
-         f"- Email：{CO['email']}", f"- LINE：{CO['line']}", f"- 營業時間：{CO['hours']}（{CO['hours_note']}）", "",
+         f"- Email：{CO['email']}", f"- LINE 官方帳號：{CO['line_name']}（{CO['line_id']}）{CO['line']}", f"- 營業時間：{CO['hours']}（{CO['hours_note']}）", "",
          "## 服務"] + [f"- [{s['name']}]({SITE}/services/{s['slug']}.html)：{s['desc']}" for s in SERVICES] + [
          "", "## 其他頁面", f"- [產品銷售]({SITE}/products.html)", f"- [關於竑記]({SITE}/about.html)",
          f"- [常見問答]({SITE}/faq.html)", f"- [聯絡我們]({SITE}/contact.html)", ""]
