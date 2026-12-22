@@ -147,108 +147,78 @@ FAQ = [
     ("有在賣零件嗎？", "有。變頻器、PLC、感測器、54 吋風扇、溫度控制器等都可以詢價，也可以搭配安裝。"),
 ]
 
-# ---------- 圖示 ----------
-ICONS = {
-    "box": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="3" fill="#d9dad4" stroke="#1d2226" stroke-width="2.5"/><rect x="13" y="10" width="22" height="5" fill="#8b9196"/><rect x="14" y="20" width="5" height="9" fill="#fff" stroke="#1d2226" stroke-width="1.5"/><rect x="21.5" y="20" width="5" height="9" fill="#fff" stroke="#1d2226" stroke-width="1.5"/><rect x="29" y="20" width="5" height="9" fill="#fff" stroke="#1d2226" stroke-width="1.5"/><circle cx="17" cy="37" r="2.6" fill="#2fa84f"/><circle cx="24" cy="37" r="2.6" fill="#cf2a1f"/><circle cx="31" cy="37" r="2.6" fill="#e8b10c"/></svg>',
-    "plc": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="3" fill="#2b3237" stroke="#1d2226" stroke-width="2.5"/><rect x="9" y="15" width="18" height="11" rx="1.5" fill="#4fb3d9"/><path d="M11 23l4-4 3 3 5-5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="33" cy="17" r="1.8" fill="#2fa84f"/><circle cx="38" cy="17" r="1.8" fill="#2fa84f"/><circle cx="33" cy="23" r="1.8" fill="#cf2a1f"/><circle cx="38" cy="23" r="1.8" fill="#e8b10c"/><rect x="9" y="30" width="30" height="4" fill="#8b9196"/></svg>',
-    "motor": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="28" height="22" rx="4" fill="#8b9196" stroke="#1d2226" stroke-width="2.5"/><path d="M10 14v22M15 14v22M20 14v22M25 14v22" stroke="#6a7075" stroke-width="2"/><rect x="34" y="21" width="10" height="8" fill="#cfd1cc" stroke="#1d2226" stroke-width="2"/><rect x="10" y="36" width="20" height="5" fill="#1d2226"/><circle cx="20" cy="9" r="4" fill="#cf2a1f"/></svg>',
-    "wrench": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a10 10 0 0 0-9 14L6 35l7 7 15-15a10 10 0 0 0 14-9l-6 6-6-2-2-6z" fill="#8b9196" stroke="#1d2226" stroke-width="2.5" stroke-linejoin="round"/><circle cx="11" cy="37" r="2" fill="#1d2226"/><circle cx="38" cy="38" r="6" fill="#cf2a1f"/><path d="M35 38h6M38 35v6" stroke="#fff" stroke-width="2"/></svg>',
-    "fan": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="4" fill="#d9dad4" stroke="#1d2226" stroke-width="2.5"/><circle cx="24" cy="24" r="15" fill="#fff" stroke="#1d2226" stroke-width="2"/><path d="M24 24c0-8 4-11 8-8s-4 8-8 8zm0 0c7 4 7 9 2 10s-3-7-2-10zm0 0c-7 4-11 2-10-3s8-1 10 3z" fill="#4f8f3a"/><circle cx="24" cy="24" r="2.5" fill="#1d2226"/></svg>',
-    "screen": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="7" width="42" height="28" rx="3" fill="#2b3237" stroke="#1d2226" stroke-width="2.5"/><path d="M8 28l7-8 6 5 7-10 6 6 6-5" fill="none" stroke="#4fb3d9" stroke-width="2.2"/><circle cx="40" cy="12" r="2.4" fill="#cf2a1f"/><path d="M18 35l-3 7h18l-3-7" fill="#8b9196" stroke="#1d2226" stroke-width="2"/></svg>',
-}
+# ---------- 新版加入的內容 ----------
+# 首頁三個入口：客人來的時候，通常是這三種狀況之一
+ENTRIES = [
+    ("red", "機器壞了", "故障排除、到廠維修，也能幫您送原廠修。", "services/repair.html", "看維修怎麼做"),
+    ("green", "要做新的控制", "控制箱、PLC 與人機程式、伺服變頻器整合。", "services/index.html", "看服務項目"),
+    ("amber", "要買料", "變頻器、PLC、感測器、風扇、溫控器。", "products.html", "看產品"),
+]
 
-# 首頁主視覺：打開門的控制箱
-HERO = """<svg viewBox="0 0 560 600" role="img" aria-label="打開門的控制箱，箱內有斷路器、電磁接觸器、PLC、變頻器和端子台">
-<defs>
-<linearGradient id="cab" x1="0" x2="1"><stop offset="0" stop-color="#d4d5cf"/><stop offset="1" stop-color="#bfc1bb"/></linearGradient>
-<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2efe6"/><stop offset="1" stop-color="#dcd7c9"/></linearGradient>
-<linearGradient id="door" x1="0" x2="1"><stop offset="0" stop-color="#a9aba5"/><stop offset="1" stop-color="#cfd0ca"/></linearGradient>
-</defs>
-<ellipse cx="300" cy="582" rx="250" ry="14" fill="#0e1113"/>
-<rect x="150" y="20" width="380" height="555" rx="8" fill="url(#cab)"/>
-<rect x="150" y="20" width="380" height="555" rx="8" fill="none" stroke="#8d908a" stroke-width="3"/>
-<rect x="172" y="42" width="336" height="510" rx="3" fill="url(#plate)"/>
-<rect x="172" y="42" width="336" height="510" rx="3" fill="none" stroke="#b5b1a3" stroke-width="2"/>
-<g fill="#9aa0a4" stroke="#7d8387" stroke-width="2">
-<rect x="186" y="56" width="308" height="20" rx="2"/><rect x="186" y="186" width="308" height="20" rx="2"/><rect x="186" y="330" width="308" height="20" rx="2"/><rect x="186" y="472" width="308" height="20" rx="2"/>
-<rect x="186" y="76" width="18" height="396"/><rect x="476" y="76" width="18" height="396"/>
-</g>
-<g stroke="#5e6468" stroke-width="1"><path d="M196 60v12M216 60v12M236 60v12M256 60v12M276 60v12M296 60v12M316 60v12M336 60v12M356 60v12M376 60v12M396 60v12M416 60v12M436 60v12M456 60v12M476 60v12"/></g>
-<rect x="210" y="122" width="262" height="8" fill="#b6b9b4"/>
-<g>
-<rect x="220" y="94" width="26" height="62" rx="2" fill="#fafaf7" stroke="#6f7470" stroke-width="2"/><rect x="226" y="114" width="14" height="18" fill="#1d2226"/>
-<rect x="250" y="94" width="26" height="62" rx="2" fill="#fafaf7" stroke="#6f7470" stroke-width="2"/><rect x="256" y="114" width="14" height="18" fill="#1d2226"/>
-<rect x="280" y="94" width="26" height="62" rx="2" fill="#fafaf7" stroke="#6f7470" stroke-width="2"/><rect x="286" y="114" width="14" height="18" fill="#1d2226"/>
-<rect x="310" y="94" width="40" height="62" rx="2" fill="#fafaf7" stroke="#6f7470" stroke-width="2"/><rect x="320" y="112" width="20" height="22" fill="#cf2a1f"/>
-</g>
-<g>
-<rect x="364" y="92" width="44" height="66" rx="3" fill="#8f9592" stroke="#5f6562" stroke-width="2"/><rect x="372" y="100" width="28" height="16" fill="#3f8f4f"/><rect x="374" y="124" width="24" height="26" fill="#6f7572"/>
-<rect x="416" y="92" width="44" height="66" rx="3" fill="#8f9592" stroke="#5f6562" stroke-width="2"/><rect x="424" y="100" width="28" height="16" fill="#3f8f4f"/><rect x="426" y="124" width="24" height="26" fill="#6f7572"/>
-</g>
-<rect x="210" y="262" width="262" height="8" fill="#b6b9b4"/>
-<g>
-<rect x="216" y="220" width="150" height="96" rx="4" fill="#2b3237" stroke="#14181b" stroke-width="2"/>
-<rect x="226" y="230" width="44" height="76" rx="2" fill="#3a4248"/>
-<g fill="#2fd16a"><circle cx="284" cy="238" r="3"/><circle cx="294" cy="238" r="3"/><circle cx="304" cy="238" r="3"/><circle cx="314" cy="238" r="3"/></g>
-<g fill="#ff9d2e"><circle cx="284" cy="252" r="3"/><circle cx="304" cy="252" r="3"/><circle cx="334" cy="252" r="3"/></g>
-<rect x="280" y="268" width="76" height="38" rx="2" fill="#20262a"/>
-<g stroke="#8b9196" stroke-width="2"><path d="M286 268v-6M296 268v-6M306 268v-6M316 268v-6M326 268v-6M336 268v-6M346 268v-6"/></g>
-</g>
-<g>
-<rect x="384" y="216" width="80" height="104" rx="5" fill="#3d4449" stroke="#14181b" stroke-width="2"/>
-<rect x="394" y="228" width="60" height="22" rx="2" fill="#0d2a1f"/>
-<text x="424" y="244" text-anchor="middle" font-family="monospace" font-size="15" fill="#47f08a">60.0</text>
-<g fill="#5d656b"><rect x="396" y="260" width="16" height="10" rx="2"/><rect x="416" y="260" width="16" height="10" rx="2"/><rect x="436" y="260" width="16" height="10" rx="2"/></g>
-<circle cx="424" cy="294" r="12" fill="#5d656b" stroke="#22282c" stroke-width="2"/>
-</g>
-<rect x="210" y="410" width="262" height="8" fill="#b6b9b4"/>
-<g>
-<rect x="216" y="372" width="46" height="70" rx="3" fill="#8f9592" stroke="#5f6562" stroke-width="2"/><rect x="224" y="380" width="30" height="16" fill="#3f8f4f"/>
-<rect x="268" y="372" width="46" height="70" rx="3" fill="#8f9592" stroke="#5f6562" stroke-width="2"/><rect x="276" y="380" width="30" height="16" fill="#3f8f4f"/>
-</g>
-<g>
-<rect x="326" y="388" width="148" height="44" fill="#c5c8c4"/>
-<g fill="#7f868b"><rect x="330" y="392" width="8" height="36"/><rect x="342" y="392" width="8" height="36"/><rect x="354" y="392" width="8" height="36"/><rect x="366" y="392" width="8" height="36"/></g>
-<g fill="#3c6fc0"><rect x="378" y="392" width="8" height="36"/><rect x="390" y="392" width="8" height="36"/><rect x="402" y="392" width="8" height="36"/></g>
-<g fill="#7f868b"><rect x="414" y="392" width="8" height="36"/><rect x="426" y="392" width="8" height="36"/><rect x="438" y="392" width="8" height="36"/><rect x="450" y="392" width="8" height="36"/><rect x="462" y="392" width="8" height="36"/></g>
-</g>
-<g fill="none" stroke-width="3" stroke-linecap="round">
-<path d="M233 156v30" stroke="#1d2226"/><path d="M263 156v30" stroke="#1d2226"/><path d="M293 156v30" stroke="#1d2226"/>
-<path d="M386 158v28" stroke="#2c62c4"/><path d="M438 158v28" stroke="#2c62c4"/>
-<path d="M290 316v14" stroke="#cf2a1f"/><path d="M320 316v14" stroke="#2c62c4"/>
-<path d="M424 320v10" stroke="#1d2226"/>
-<path d="M239 442v30" stroke="#1d2226"/><path d="M291 442v30" stroke="#1d2226"/>
-<path d="M382 432v40" stroke="#2c62c4"/><path d="M406 432v40" stroke="#2c62c4"/><path d="M346 432v40" stroke="#1d2226"/>
-</g>
-<g font-family="Noto Sans TC,sans-serif" font-size="15" font-weight="700" fill="#1d2226">
-<text x="250" y="174" text-anchor="middle" paint-order="stroke" stroke="#f2efe6" stroke-width="5">斷路器</text>
-<text x="412" y="178" text-anchor="middle" paint-order="stroke" stroke="#f2efe6" stroke-width="5">電磁接觸器</text>
-<text x="291" y="306" text-anchor="middle" fill="#fff">PLC</text>
-<text x="424" y="342" text-anchor="middle" paint-order="stroke" stroke="#f2efe6" stroke-width="5">變頻器</text>
-<text x="400" y="458" text-anchor="middle" paint-order="stroke" stroke="#f2efe6" stroke-width="5">端子台</text>
-</g>
-<path d="M150 30 L40 70 L40 545 L150 565 Z" fill="url(#door)" stroke="#8d908a" stroke-width="3" stroke-linejoin="round"/>
-<path d="M58 88 L136 62 L136 530 L58 516 Z" fill="#b8bab4" opacity=".55"/>
-<g>
-<ellipse cx="80" cy="150" rx="11" ry="13" fill="#2fa84f" stroke="#1d2226" stroke-width="2"/>
-<ellipse cx="110" cy="141" rx="11" ry="13" fill="#cf2a1f" stroke="#1d2226" stroke-width="2"/>
-<ellipse cx="80" cy="200" rx="11" ry="13" fill="#e8b10c" stroke="#1d2226" stroke-width="2"/>
-<ellipse cx="110" cy="193" rx="13" ry="15" fill="#3a4248" stroke="#1d2226" stroke-width="2"/><path d="M110 182v22" stroke="#fff" stroke-width="3"/>
-<ellipse cx="95" cy="290" rx="24" ry="27" fill="#e8b10c" stroke="#1d2226" stroke-width="2"/><ellipse cx="95" cy="290" rx="15" ry="17" fill="#cf2a1f" stroke="#7c1611" stroke-width="2"/>
-<rect x="66" y="356" width="58" height="40" rx="3" fill="#f3f3ef" stroke="#6f7470" stroke-width="2"/>
-<path d="M72 368h46M72 378h34M72 388h40" stroke="#9aa0a4" stroke-width="2"/>
-</g>
-<g font-family="Noto Sans TC,sans-serif" font-size="13" font-weight="700" fill="#1d2226"><text x="95" y="334" text-anchor="middle">緊急停止</text></g>
-<rect x="138" y="270" width="8" height="46" rx="3" fill="#5c6166"/>
+# 銘牌：公司基本資料
+PLATE = [("公司", "竑記企業有限公司"), ("創立", "1985 年・彰化"), ("經營", "第二代"),
+         ("現場", "4 位師傅"), ("地點", "彰化縣大村鄉"), ("營業", "週一至週五")]
+
+# 技術範例：只寫做法，不寫客戶名稱
+CASES = [
+    ("機械手臂資料接到人機和 PLC", "安川 YRC1000・威綸 cMT2078X・三菱 FX5U",
+     "手臂控制器沒有開 Modbus，我們用樹莓派做閘道，把手臂的運轉、伺服、警報和模式狀態轉成 Modbus TCP，給人機顯示、PLC 使用。整套只走廠內網路，不上雲。"),
+    ("軟管充填機對準印刷標記", "三菱 FX2N-1PG・台達 ASDA-A2 伺服",
+     "旋轉軸沒有極限開關，用定位模組的原點復歸，讓感測器抓到標記後停在同一個位置，每支軟管都對準再充填。"),
+    ("蠕動泵定量出料", "三菱 FX5U・力夫 LEFOO 403ST",
+     "PLC 直接送脈波驅動步進式蠕動泵，依設定的量出料。"),
+]
+
+FLOW_BOX = [("告訴我們需求", "電壓、負載、動作說明、箱體規格"), ("設計與配盤", "畫電路、選元件、箱內配線與線號"),
+            ("出廠前測試", "通電測試，確認每個動作"), ("現場配線試車", "需要的話，師傅到現場接線試到好")]
+FLOW_REPAIR = [("報修", "LINE、電話或傳真告訴我們狀況"), ("安排師傅", "排到廠時間，或您把設備送來"),
+               ("維修與確認", "修好後請您在工單上簽名"), ("請款", "依工單的材料和工時請款")]
+
+# ---------- 圖示（線條風格） ----------
+def icon(kind):
+    s = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'
+    body = {
+        "box": '<rect x="9" y="5" width="30" height="38" rx="2"/><path d="M14 12h20M15 19v8M21 19v8M27 19v8M33 19v8"/><circle cx="18" cy="35" r="2.2" class="i-g"/><circle cx="24" cy="35" r="2.2" class="i-r"/><circle cx="30" cy="35" r="2.2"/>',
+        "plc": '<rect x="5" y="10" width="38" height="28" rx="2"/><rect x="10" y="15" width="16" height="10" rx="1"/><path d="M12 22l4-3 3 2 5-4"/><circle cx="33" cy="17" r="1.6" class="i-g"/><circle cx="38" cy="17" r="1.6" class="i-g"/><circle cx="33" cy="23" r="1.6" class="i-r"/><path d="M10 32h28"/>',
+        "motor": '<rect x="6" y="14" width="26" height="22" rx="3"/><path d="M11 14v22M16 14v22M21 14v22M26 14v22M32 21h10v8H32M12 41h16"/><circle cx="20" cy="8" r="3" class="i-r"/>',
+        "wrench": '<path d="M30 6a9 9 0 0 0-8.4 12.3L7 33l7 7 14.7-14.6A9 9 0 0 0 41 17l-6 6-6-2-2-6 6-6a9 9 0 0 0-3-3z"/><circle cx="12" cy="35" r="1.5" class="i-r"/>',
+        "fan": '<rect x="5" y="5" width="38" height="38" rx="3"/><circle cx="24" cy="24" r="14"/><path d="M24 24c0-7 4-10 7-7s-3 7-7 7zm0 0c6 3 6 8 2 9s-3-6-2-9zm0 0c-6 4-10 2-9-2s7-1 9 2z" class="i-gs"/>',
+        "screen": '<rect x="4" y="7" width="40" height="27" rx="2"/><path d="M9 27l7-7 6 4 7-9 6 5 5-4M18 34l-2 7h16l-2-7"/><circle cx="39" cy="12" r="1.8" class="i-r"/>',
+    }[kind]
+    return f'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" {s}>{body}</svg>'
+
+
+# 首頁主圖：階梯圖，每一條是一件事情從開始到完成
+def ladder():
+    rungs = [("X0", "機器故障", "X1", "師傅到廠", "Y0", "恢復運轉", 70),
+             ("X2", "控制需求", "X3", "設計配盤", "Y1", "控制箱完成", 175),
+             ("X4", "詢價", "X5", "選型報價", "Y2", "交貨", 280)]
+    g = []
+    for a, at, b, bt, c, ct, y in rungs:
+        g.append(f'<path d="M40 {y}H118M152 {y}H228M262 {y}H372M418 {y}H480" class="w"/>')
+        for x, addr, lab in ((118, a, at), (228, b, bt)):
+            g.append(f'<path d="M{x} {y-16}v32M{x+34} {y-16}v32" class="ct"/><text x="{x+17}" y="{y-24}" class="ad">{addr}</text>'
+                     f'<text x="{x+17}" y="{y+40}" class="lb">{lab}</text>')
+        g.append(f'<circle cx="395" cy="{y}" r="22" class="coil"/><text x="395" y="{y+6}" class="cn">{c}</text>'
+                 f'<text x="395" y="{y+48}" class="lb">{ct}</text>')
+    return f"""<svg class="ladder" viewBox="0 0 520 345" role="img" aria-label="階梯圖：機器故障到恢復運轉、控制需求到控制箱完成、詢價到交貨">
+<path d="M40 30V320M480 30V320" class="rail"/>
+<text x="40" y="20" class="ad" text-anchor="middle">24V</text><text x="480" y="20" class="ad" text-anchor="middle">0V</text>
+{''.join(g)}
 </svg>"""
 
+
 # ---------- 共用版面 ----------
-NAV = [("index", "首頁", ""), ("services", "服務項目", "services/"), ("products", "產品銷售", "products.html"),
+NAV = [("services", "服務項目", "services/"), ("products", "產品", "products.html"),
        ("about", "關於竑記", "about.html"), ("faq", "常見問答", "faq.html")]
 
 
 def e(s):
     return html.escape(s, quote=True)
+
+
+def tel(n):
+    return n.replace("-", "")
 
 
 def org_ld():
@@ -274,9 +244,8 @@ def page(path, key, title, desc, body, ld=None):
     canon = SITE + "/" + (path[:-10] if path.endswith("index.html") else path)
     home = up or "./"
     nav = "".join(
-        f'<a href="{home if k == "index" else up + h}"{" aria-current=page" if k == key else ""}>{t}</a>'
-        for k, t, h in NAV)
-    nav += f'<a class="cta" href="{up}contact.html"{" aria-current=page" if key == "contact" else ""}>聯絡我們</a>'
+        f'<a href="{up + h}"{" aria-current=page" if k == key else ""}>{t}</a>' for k, t, h in NAV)
+    nav += f'<a class="nav-cta" href="{up}contact.html"{" aria-current=page" if key == "contact" else ""}>聯絡我們</a>'
     lds = [org_ld()] + (ld or [])
     ldtxt = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     svc = "".join(f'<li><a href="{up}services/{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
@@ -287,9 +256,10 @@ def page(path, key, title, desc, body, ld=None):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
-<meta name="claude:search" content="竑記企業有限公司的公司官網，介紹控制箱製作、PLC 程式、伺服變頻器、設備維修、農畜牧環控與遠端監控等服務。深灰頁首、紅色重點色，首頁有打開門的控制箱插圖。">
+<meta name="claude:search" content="竑記企業有限公司的公司官網，介紹控制箱製作、PLC 程式、伺服變頻器、設備維修、農畜牧環控與遠端監控。米白圖紙底、黑色銘牌標誌、紅綠黃指示燈色，首頁有 PLC 階梯圖。">
 <link rel="canonical" href="{canon}">
 <meta name="description" content="{e(desc)}">
+<meta name="theme-color" content="#15181b">
 {GSC}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{CO['name']}">
@@ -300,13 +270,13 @@ def page(path, key, title, desc, body, ld=None):
 <link rel="icon" href="{up}images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;800&family=Red+Hat+Display:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}css/site.css">
 {ldtxt}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="{home}"><span class="mark">{CO['abbr']}</span><span><b>{CO['name']}</b><small>{CO['en']}</small></span></a>
+<a class="plate" href="{home}" aria-label="{CO['name']} 首頁"><span class="plate-zh">竑記企業</span><span class="plate-en">HEC・HOGIN</span></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">選單</button>
 <nav class="nav" id="nav" aria-label="主選單">{nav}</nav>
 </div></header>
@@ -314,19 +284,21 @@ def page(path, key, title, desc, body, ld=None):
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-<div><h3>{CO['name']}</h3><p>{CO['en']}<br>1985 年創立於彰化，第二代經營。控制箱、PLC 程式、伺服變頻器整合、設備維修、農畜牧環控與遠端監控。</p></div>
+<div class="foot-a"><a class="plate plate-sm" href="{home}"><span class="plate-zh">竑記企業</span><span class="plate-en">HEC・HOGIN</span></a>
+<p>{CO['name']}<br>{CO['en']}<br>1985 年創立於彰化，第二代經營。</p></div>
 <div><h3>服務項目</h3><ul>{svc}</ul></div>
-<div><h3>聯絡資訊</h3><ul>
-<li>地址：{CO['address']}</li>
-<li>電話：<a href="tel:{CO['tel'].replace('-', '')}">{CO['tel']}</a></li>
-<li>傳真：{CO['fax']}</li>
-<li>手機：<a href="tel:{CO['mobile'].replace('-', '')}">{CO['mobile']}</a></li>
-<li>Email：<a href="mailto:{CO['email']}">{CO['email']}</a></li>
-<li><a href="{CO['line']}" target="_blank" rel="noopener">LINE 線上詢問</a></li>
-<li>營業時間：{CO['hours']}</li>
+<div><h3>聯絡</h3><ul>
+<li><a href="tel:{tel(CO['tel'])}">{CO['tel']}</a>（公司）</li>
+<li><a href="tel:{tel(CO['mobile'])}">{CO['mobile']}</a>（手機）</li>
+<li>傳真 {CO['fax']}</li>
+<li><a href="mailto:{CO['email']}">{CO['email']}</a></li>
+<li><a href="{CO['line']}" target="_blank" rel="noopener">LINE {CO['line_id']}</a></li>
+<li>{CO['address']}</li>
+<li>{CO['hours']}</li>
 </ul></div>
-<p class="copy">© {CO['name']} {CO['en']}</p>
+<p class="copy">© {CO['name']}</p>
 </div></footer>
+<div class="dock" aria-label="快速聯絡"><a class="d-tel" href="tel:{tel(CO['tel'])}">打電話</a><a class="d-line" href="{CO['line']}" target="_blank" rel="noopener">LINE 詢問</a></div>
 <script>{{const b=document.getElementById('menu'),n=document.getElementById('nav');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}}</script>
 {BEACON}
 </body>
@@ -338,28 +310,36 @@ def page(path, key, title, desc, body, ld=None):
                      ('href="/services/"', 'href="services/index.html"'),
                      ('href="../services/"', 'href="../services/index.html"')):
             out = out.replace(a, b)
+        out = out.replace(BEACON, "")
     f = ROOT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(out, encoding="utf-8")
     return canon
 
 
-def head(title, lead, crumbs, up):
-    c = " › ".join(f'<a href="{h}">{t}</a>' if h else t for t, h in crumbs)
-    return f'<section class="head"><div class="wrap"><div class="crumb">{c}</div><h1>{title}</h1><p class="lead">{lead}</p></div></section>'
+def head(title, lead, crumbs, tag=""):
+    c = '<span aria-hidden="true">／</span>'.join(f'<a href="{h}">{t}</a>' if h else f"<span>{t}</span>" for t, h in crumbs)
+    t = f'<p class="tag">{tag}</p>' if tag else ""
+    return f'<section class="phead"><div class="wrap"><nav class="crumb" aria-label="目前位置">{c}</nav>{t}<h1>{title}</h1><p class="lead">{lead}</p></div></section>'
 
 
 def cta(up):
-    return (f'<section class="band dark"><div class="wrap"><h2>有設備要做、要修，先傳 LINE 給我們</h2>'
-            f'<p class="lead">傳設備照片、型號和需求，師傅看過後回覆您。也可以直接來電 {CO["tel"]}。</p>'
-            f'<div class="btns"><a class="btn red" href="{CO["line"]}" target="_blank" rel="noopener">LINE 線上詢問</a>'
-            f'<a class="btn line" href="{up}contact.html">所有聯絡方式</a></div></div></section>')
+    return (f'<section class="cta"><div class="wrap cta-in"><div><p class="tag">詢價・報修</p><h2>拍照傳 LINE，師傅看過就回您</h2>'
+            f'<p>傳設備照片、銘牌型號和需求。上班時間（{CO["hours"]}）會回覆。</p></div>'
+            f'<div class="cta-btns"><a class="btn btn-line" href="{CO["line"]}" target="_blank" rel="noopener">加 LINE 詢問</a>'
+            f'<a class="btn btn-ghost" href="tel:{tel(CO["tel"])}">{CO["tel"]}</a></div></div></section>')
 
 
-def cards(up):
-    return '<div class="grid">' + "".join(
-        f'<a class="card" href="{up}services/{s["slug"]}.html">{ICONS[s["icon"]]}<h3>{s["name"]}</h3><p>{s["short"]}</p><span class="more">了解{s["name"]} →</span></a>'
-        for s in SERVICES) + "</div>"
+def svc_rows(up):
+    return '<ol class="rows">' + "".join(
+        f'<li><a class="row" href="{up}services/{s["slug"]}.html"><span class="no">{i:02d}</span>{icon(s["icon"])}'
+        f'<span class="row-t"><b>{s["name"]}</b><span>{s["short"]}</span></span><span class="arr" aria-hidden="true">→</span></a></li>'
+        for i, s in enumerate(SERVICES, 1)) + "</ol>"
+
+
+def flow(steps, cls=""):
+    return f'<ol class="flow {cls}">' + "".join(
+        f'<li><span class="fn">{i}</span><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(steps, 1)) + "</ol>"
 
 
 def faq_ld(items):
@@ -368,133 +348,150 @@ def faq_ld(items):
 
 
 def faq_html(items):
-    return "".join(f'<details><summary>{e(q)}</summary><div class="a"><p>{e(a)}</p></div></details>' for q, a in items)
+    return '<div class="faq">' + "".join(
+        f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in items) + "</div>"
+
+
+def plate_table():
+    return '<dl class="spec">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in PLATE) + "</dl>"
 
 
 def build():
     urls = []
-    # 首頁
-    body = f"""<section class="hero"><div class="wrap">
-<div>
-<p class="kicker">彰化大村・1985 年創立・第二代經營</p>
-<h1>控制箱、PLC 程式、設備維修，交給竑記</h1>
-<p class="lead">竑記企業有限公司做工業自動控制：從控制箱配盤、PLC 與人機程式、伺服變頻器整合，到機台故障維修、農畜牧環控和遠端監控，自己的師傅做到現場可以運轉。</p>
-<div class="btns"><a class="btn red" href="{CO['line']}" target="_blank" rel="noopener">LINE 線上詢問</a><a class="btn line" href="services/">看服務項目</a></div>
-<div class="facts"><span><b>1985</b>彰化創立</span><span><b>{CO['tel']}</b>公司電話</span><span><b>08:00–17:10</b>週一至週五</span></div>
+    # ----- 首頁 -----
+    entries = "".join(
+        f'<a class="entry e-{c}" href="{h}"><span class="lamp" aria-hidden="true"></span><b>{t}</b><span>{d}</span><span class="go">{g} →</span></a>'
+        for c, t, d, h, g in ENTRIES)
+    cases = "".join(f'<article class="case"><p class="tag">{m}</p><h3>{t}</h3><p>{d}</p></article>' for t, m, d in CASES)
+    body = f"""<section class="hero"><div class="wrap hero-in">
+<div class="hero-t">
+<p class="tag">彰化大村・1985 年創立・第二代經營</p>
+<h1>機器要動，<br>壞了要修，<br><em>找竑記。</em></h1>
+<p class="lead">控制箱、PLC 程式、伺服變頻器整合和設備維修。自己的師傅施工，做到機器能運轉才算完成。</p>
 </div>
-{HERO}
-</div></section>
-<section class="band"><div class="wrap">
-<h2>竑記做這六件事</h2>
-<p class="lead">每一項都可以單獨找我們，也可以從設計、配盤、程式到現場試車一次交給竑記。</p>
-{cards('')}
-</div></section>
-<section class="band grey"><div class="wrap cols">
-<div>
-<h2>自己的師傅，做到能運轉才算完成</h2>
-<p>竑記 1985 年在彰化創立，從專用機的自動控制起家，現在由第二代經營。我們做過升降機、熱壓機、製管機、食品機械等各種專用機的控制，也長期替工廠處理機台故障。</p>
-<p>近年把設備聯網、遠端監控帶進傳統產業，並把溫控經驗延伸到禽畜舍環境控制。</p>
-<p><a href="about.html">認識竑記 →</a></p>
+<div class="hero-art">{ladder()}</div>
+<div class="hero-e"><p class="ask">您現在是哪一種狀況？</p><div class="entries">{entries}</div></div>
 </div>
-<div class="side"><h3>也有在賣設備</h3><ul class="ticks">{''.join(f'<li>{n}</li>' for n, _ in PRODUCTS)}</ul><a href="products.html">產品銷售 →</a></div>
+</section>
+<section class="band"><div class="wrap split">
+<div class="split-h"><p class="tag">01–06</p><h2>竑記做這六件事</h2><p>每一項都可以單獨找我們，也可以從設計、配盤、程式到現場試車一次交給竑記。</p></div>
+{svc_rows('')}
 </div></section>
-<section class="band"><div class="wrap"><h2>常見問題</h2>{faq_html(FAQ[:4])}<p><a href="faq.html">看全部問答 →</a></p></div></section>
+<section class="band band-ink"><div class="wrap split">
+<div class="split-h"><p class="tag">怎麼合作</p><h2>兩種最常見的流程</h2><p>做新的控制箱和報修，各自這樣走。</p></div>
+<div class="flows"><div><h3>做控制箱</h3>{flow(FLOW_BOX)}</div><div><h3>機器報修</h3>{flow(FLOW_REPAIR)}</div></div>
+</div></section>
+<section class="band"><div class="wrap split">
+<div class="split-h"><p class="tag">最近做的技術</p><h2>現場碰到的問題，這樣解決</h2><p>不寫客戶名稱，只寫做法和用的設備。</p></div>
+<div class="cases">{cases}</div>
+</div></section>
+<section class="band band-paper"><div class="wrap split">
+<div class="split-h"><p class="tag">關於竑記</p><h2>從專用機控制起家</h2>
+<p>竑記 1985 年在彰化創立，替在地機械廠做專用機的自動控制，做過升降機、熱壓機、製管機、食品機械等。現在由第二代經營，也把設備聯網和遠端監控帶進工廠。</p>
+<p><a class="more" href="about.html">認識竑記 →</a></p></div>
+{plate_table()}
+</div></section>
+<section class="band"><div class="wrap split">
+<div class="split-h"><p class="tag">常見問答</p><h2>客人最常問</h2><p><a class="more" href="faq.html">看全部問答 →</a></p></div>
+{faq_html(FAQ[:4])}
+</div></section>
 {cta('')}"""
     urls.append(page("index.html", "index", f"{CO['name']}｜控制箱製作・PLC 程式・設備維修｜彰化大村",
                      "竑記企業有限公司（HOGIN、HEC）1985 年創立於彰化大村，承接控制箱製作、PLC 與人機程式設計、伺服變頻器整合、設備維修與代客送修、農畜牧環控、遠端監控，並銷售變頻器、PLC、感測器。",
                      body))
 
-    # 服務總覽
-    body = head("服務項目", "竑記提供的六項服務。點進去看每一項做什麼、詢價要準備哪些資料。", [("首頁", "../"), ("服務項目", "")], "../") + \
-        f'<section class="band"><div class="wrap">{cards("../")}</div></section>' + cta("../")
+    # ----- 服務總覽 -----
+    body = head("服務項目", "點進每一項，看做什麼、詢價要準備哪些資料。", [("首頁", "../"), ("服務項目", "")], "01–06") + \
+        f'<section class="band"><div class="wrap">{svc_rows("../")}</div></section>' + cta("../")
     urls.append(page("services/index.html", "services", "服務項目",
                      "竑記企業的服務：控制箱製作、PLC 與人機程式設計、伺服與變頻器整合、設備維修與代客送修、農畜牧環境控制、遠端監控與設備聯網。", body))
 
-    # 各服務頁
-    for s in SERVICES:
+    # ----- 各服務頁 -----
+    for i, s in enumerate(SERVICES, 1):
         intro = "".join(f"<p>{p}</p>" for p in s["intro"])
         do = "".join(f"<li>{x}</li>" for x in s["do"])
         need = "".join(f"<li>{x}</li>" for x in s["need"])
         proc = ""
         if s.get("process"):
-            proc = '<h2>維修流程</h2><ol class="steps">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in s["process"]) + "</ol>"
+            proc = '<h2>維修流程</h2>' + flow(s["process"], "flow-light")
+        elif s["slug"] == "control-panels":
+            proc = '<h2>製作流程</h2>' + flow(FLOW_BOX, "flow-light")
         fq = ""
         if s["faq"]:
-            fq = f'<section class="band grey"><div class="wrap"><h2>{s["name"]}常見問題</h2>{faq_html(s["faq"])}</div></section>'
+            fq = f'<h2>常見問題</h2>{faq_html(s["faq"])}'
         others = "".join(f'<li><a href="{o["slug"]}.html">{o["name"]}</a></li>' for o in SERVICES if o is not s)
-        body = head(s["name"], s["short"], [("首頁", "../"), ("服務項目", "./"), (s["name"], "")], "../") + f"""
-<section class="band"><div class="wrap cols">
-<div>{intro}<h2>服務內容</h2><ul class="ticks">{do}</ul>{proc}</div>
-<aside class="side"><h3>詢價請準備</h3><ul class="ticks">{need}</ul>
-<div class="btns"><a class="btn red" href="{CO['line']}" target="_blank" rel="noopener">LINE 傳資料詢價</a></div>
-<p style="margin-top:14px">電話 <a href="tel:{CO['tel'].replace('-', '')}">{CO['tel']}</a></p>
-<h3>其他服務</h3><ul>{others}</ul></aside>
-</div></section>{fq}{cta('../')}"""
+        body = head(s["name"], s["short"], [("首頁", "../"), ("服務項目", "./"), (s["name"], "")], f"{i:02d} / 06") + f"""
+<section class="band"><div class="wrap doc">
+<div class="doc-main">{intro}<h2>服務內容</h2><ul class="ticks">{do}</ul>{proc}{fq}</div>
+<aside class="doc-side"><div class="note"><h3>{"報修" if s["slug"]=="repair" else "詢價"}請準備</h3><ul class="checks">{need}</ul>
+<a class="btn btn-line btn-block" href="{CO['line']}" target="_blank" rel="noopener">LINE 傳資料詢價</a>
+<a class="btn btn-ghost-ink btn-block" href="tel:{tel(CO['tel'])}">打電話 {CO['tel']}</a></div>
+<div class="others"><h3>其他服務</h3><ul>{others}</ul></div></aside>
+</div></section>{cta('../')}"""
         ld = [{"@context": "https://schema.org", "@type": "Service", "name": s["name"], "description": s["desc"],
                "provider": {"@id": SITE + "/#org"}, "areaServed": "台灣", "url": f"{SITE}/services/{s['slug']}.html"}]
         if s["faq"]:
             ld.append(faq_ld(s["faq"]))
         urls.append(page(f"services/{s['slug']}.html", "services", s["title"], s["desc"], body, ld))
 
-    # 產品
-    plist = "".join(f'<div class="card"><h3>{n}</h3><p>{d}</p></div>' for n, d in PRODUCTS)
-    body = head("產品銷售", "控制用的設備和零件可以向竑記購買，也可以請我們搭配安裝、設定。", [("首頁", "./"), ("產品銷售", "")], "") + f"""
-<section class="band"><div class="wrap"><div class="grid">{plist}</div>
-<p style="margin-top:24px">需要的型號、數量傳給我們，會回覆報價和交期。不確定要選哪一型，告訴我們用途和現場條件，我們幫您選。</p></div></section>{cta('')}"""
+    # ----- 產品 -----
+    plist = "".join(f'<li><b>{n}</b><span>{d}</span></li>' for n, d in PRODUCTS)
+    body = head("產品", "控制用的設備和零件可以向竑記購買，也可以請我們搭配安裝、設定。", [("首頁", "./"), ("產品", "")], "買料") + f"""
+<section class="band"><div class="wrap split">
+<div class="split-h"><h2>可以詢價的品項</h2><p>傳型號、數量給我們，會回覆報價和交期。不確定選哪一型，告訴我們用途和現場條件，我們幫您選。</p></div>
+<ul class="plist">{plist}</ul></div></section>{cta('')}"""
     urls.append(page("products.html", "products", "產品銷售：變頻器、PLC、感測器、風扇、溫控器",
                      "竑記企業銷售變頻器、PLC 可程式控制器、感測器、54 吋風扇與溫度控制器，可協助選型並搭配安裝、參數設定。", body))
 
-    # 關於
+    # ----- 關於 -----
     hist = [("1985", "於彰化創立，以專用機自動控制起家，服務在地的機械廠。"),
             ("累積經驗", "做過升降機、熱壓機、製管機、食品機械等專用機控制，也長期處理各廠牌控制系統維修。"),
             ("第二代", "第二代接手經營，把設備聯網、遠端監控帶進傳統產業。"),
             ("現在", "延伸到禽畜舍環境控制，並銷售變頻器、PLC、感測器、風扇與溫控器。")]
-    body = head("關於竑記", f"{CO['name']}（{CO['en']}，{CO['abbr']}），1985 年創立於彰化大村，現由第二代經營。", [("首頁", "./"), ("關於竑記", "")], "") + f"""
-<section class="band"><div class="wrap cols">
-<div>
+    body = head("關於竑記", f"{CO['name']}（{CO['en']}，{CO['abbr']}），1985 年創立於彰化大村，現由第二代經營。", [("首頁", "./"), ("關於竑記", "")], "1985–") + f"""
+<section class="band"><div class="wrap doc">
+<div class="doc-main">
 <h2>從專用機控制起家</h2>
 <p>竑記 1985 年在彰化創立，一開始替在地機械廠做專用機的自動控制，後來服務範圍慢慢擴大到控制箱製作、各廠牌控制系統維修和設備銷售。</p>
 <p>現在由第二代經營。除了原本的控制箱、PLC 程式和維修，也把設備聯網、遠端監控和戰情畫面帶進工廠，並把溫控經驗用在禽畜舍。</p>
-<p>竑記的工程由自己的師傅施工，從配盤、接線到現場試車都自己來。</p>
-<h2>沿革</h2>
-<ol class="steps">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in hist)}</ol>
+<p>竑記的工程由自己的 4 位師傅施工，從配盤、接線到現場試車都自己來。</p>
+<h2>沿革</h2>{flow(hist, "flow-light flow-years")}
 </div>
-<aside class="side"><h3>公司資料</h3><dl class="contact" style="display:block">
-<dt>公司名稱</dt><dd>{CO['name']}</dd><dt>英文名稱</dt><dd>{CO['en']}</dd><dt>創立</dt><dd>1985 年</dd>
-<dt>地址</dt><dd>{CO['address']}</dd><dt>營業時間</dt><dd>{CO['hours']}</dd></dl></aside>
+<aside class="doc-side">{plate_table()}</aside>
 </div></section>{cta('')}"""
     urls.append(page("about.html", "about", "關於竑記：1985 年彰化創立的自動控制公司",
                      "竑記企業有限公司 1985 年創立於彰化大村，從專用機自動控制起家，現由第二代經營，承接控制箱、PLC 程式、設備維修、遠端監控與農畜牧環控。", body))
 
-    # 問答
-    body = head("常見問答", "詢價、服務範圍、維修和營業時間的常見問題。", [("首頁", "./"), ("常見問答", "")], "") + \
-        f'<section class="band"><div class="wrap">{faq_html(FAQ)}</div></section>' + cta("")
+    # ----- 問答 -----
+    body = head("常見問答", "詢價、服務範圍、維修和營業時間。", [("首頁", "./"), ("常見問答", "")], "Q&amp;A") + \
+        f'<section class="band"><div class="wrap narrow">{faq_html(FAQ)}</div></section>' + cta("")
     urls.append(page("faq.html", "faq", "常見問答", "竑記企業常見問答：服務範圍、詢價方式、控制箱是否含施工、老機台維修、代客送修與營業時間。",
                      body, [faq_ld(FAQ)]))
 
-    # 聯絡
-    body = head("聯絡我們", "LINE 傳照片和需求最快，也歡迎來電或寄 Email。", [("首頁", "./"), ("聯絡我們", "")], "") + f"""
+    # ----- 聯絡 -----
+    maps = "https://www.google.com/maps/search/?api=1&amp;query=" + html.escape(CO["address"])
+    body = head("聯絡我們", "LINE 傳照片和需求最快，也歡迎來電或寄 Email。", [("首頁", "./"), ("聯絡我們", "")], "聯絡") + f"""
 <section class="band"><div class="wrap contact">
-<div class="side" style="position:static"><dl>
-<dt>公司電話</dt><dd><a href="tel:{CO['tel'].replace('-', '')}">{CO['tel']}</a></dd>
-<dt>手機</dt><dd><a href="tel:{CO['mobile'].replace('-', '')}">{CO['mobile']}</a></dd>
-<dt>傳真</dt><dd>{CO['fax']}</dd>
-<dt>Email</dt><dd><a href="mailto:{CO['email']}">{CO['email']}</a></dd>
-</dl></div>
-<div class="side" style="position:static"><dl>
-<dt>地址</dt><dd>{CO['address']}</dd>
-<dt>營業時間</dt><dd>{CO['hours']}<br><span style="font-weight:400;font-size:15px">{CO['hours_note']}</span></dd>
-</dl><a class="btn line" style="color:var(--ink)" href="https://www.google.com/maps/search/?api=1&amp;query={html.escape(CO['address'])}" target="_blank" rel="noopener">在 Google 地圖開啟</a></div>
-<div class="side" style="position:static"><h3>LINE 線上詢問</h3><p>{CO['line_name']}　{CO['line_id']}</p><img class="qr" src="images/line-qr.png" alt="竑記企業 LINE 官方帳號 QR Code" width="180" height="180"><div class="btns"><a class="btn red" href="{CO['line']}" target="_blank" rel="noopener">加入 LINE 好友</a></div></div>
+<div class="c-line"><p class="tag">最快</p><h2>LINE 官方帳號</h2><p class="c-id">{CO['line_name']}<br><b>{CO['line_id']}</b></p>
+<img class="qr" src="images/line-qr.png" alt="竑記企業 LINE 官方帳號 QR Code" width="180" height="180">
+<a class="btn btn-line" href="{CO['line']}" target="_blank" rel="noopener">加入 LINE 好友</a></div>
+<dl class="c-list">
+<div><dt>公司電話</dt><dd><a href="tel:{tel(CO['tel'])}">{CO['tel']}</a></dd></div>
+<div><dt>手機</dt><dd><a href="tel:{tel(CO['mobile'])}">{CO['mobile']}</a></dd></div>
+<div><dt>傳真</dt><dd>{CO['fax']}</dd></div>
+<div><dt>Email</dt><dd><a href="mailto:{CO['email']}">{CO['email']}</a></dd></div>
+<div><dt>地址</dt><dd>{CO['address']}<br><a class="more" href="{maps}" target="_blank" rel="noopener">在 Google 地圖開啟 →</a></dd></div>
+<div><dt>營業時間</dt><dd>{CO['hours']}<br><small>{CO['hours_note']}</small></dd></div>
+</dl>
 </div></section>"""
     urls.append(page("contact.html", "contact", "聯絡我們",
                      f"竑記企業聯絡方式：電話 {CO['tel']}、手機 {CO['mobile']}、傳真 {CO['fax']}、Email {CO['email']}、LINE，地址{CO['address']}，{CO['hours']}。",
                      body))
 
-    # 404
+    # ----- 404 -----
     page("404.html", "", "找不到這個頁面", "找不到這個頁面。",
-         head("找不到這個頁面", "這個網址可能已經移除。可以從下面回到首頁或服務項目。", [("首頁", "/"), ("找不到頁面", "")], "/") +
-         f'<section class="band"><div class="wrap"><div class="btns"><a class="btn red" href="/">回首頁</a><a class="btn line" href="/services/">服務項目</a></div></div></section>')
+         head("找不到這個頁面", "這個網址可能已經移除。可以回到首頁或服務項目。", [("首頁", "/"), ("找不到頁面", "")], "404") +
+         f'<section class="band"><div class="wrap"><a class="btn btn-red" href="/">回首頁</a> <a class="btn btn-ghost-ink" href="/services/">服務項目</a></div></section>')
 
     # sitemap
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -508,6 +505,7 @@ def build():
          "## 聯絡", f"- 地址：{CO['address']}", f"- 電話：{CO['tel']}", f"- 傳真：{CO['fax']}", f"- 手機：{CO['mobile']}",
          f"- Email：{CO['email']}", f"- LINE 官方帳號：{CO['line_name']}（{CO['line_id']}）{CO['line']}", f"- 營業時間：{CO['hours']}（{CO['hours_note']}）", "",
          "## 服務"] + [f"- [{s['name']}]({SITE}/services/{s['slug']}.html)：{s['desc']}" for s in SERVICES] + [
+         "", "## 技術範例"] + [f"- {t}（{m}）：{d}" for t, m, d in CASES] + [
          "", "## 其他頁面", f"- [產品銷售]({SITE}/products.html)", f"- [關於竑記]({SITE}/about.html)",
          f"- [常見問答]({SITE}/faq.html)", f"- [聯絡我們]({SITE}/contact.html)", ""]
     (ROOT / "llms.txt").write_text("\n".join(L), encoding="utf-8")

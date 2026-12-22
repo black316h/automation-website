@@ -19,6 +19,11 @@
 - [農畜牧環境控制](https://hogin.com.tw/services/livestock.html)：竑記企業為禽畜舍規劃溫度控制、風扇群控與高溫警報系統，可用手機遠端查看，並供應 54 吋風扇、溫度控制器。
 - [遠端監控與設備聯網](https://hogin.com.tw/services/iot-monitoring.html)：竑記企業將 PLC 與機台資料收集到電腦、手機或工廠戰情畫面，即時查看溫度、產量、稼動狀態與異常通知，舊設備不換機也能聯網。
 
+## 技術範例
+- 機械手臂資料接到人機和 PLC（安川 YRC1000・威綸 cMT2078X・三菱 FX5U）：手臂控制器沒有開 Modbus，我們用樹莓派做閘道，把手臂的運轉、伺服、警報和模式狀態轉成 Modbus TCP，給人機顯示、PLC 使用。整套只走廠內網路，不上雲。
+- 軟管充填機對準印刷標記（三菱 FX2N-1PG・台達 ASDA-A2 伺服）：旋轉軸沒有極限開關，用定位模組的原點復歸，讓感測器抓到標記後停在同一個位置，每支軟管都對準再充填。
+- 蠕動泵定量出料（三菱 FX5U・力夫 LEFOO 403ST）：PLC 直接送脈波驅動步進式蠕動泵，依設定的量出料。
+
 ## 其他頁面
 - [產品銷售](https://hogin.com.tw/products.html)
 - [關於竑記](https://hogin.com.tw/about.html)
